@@ -423,6 +423,53 @@ select option{background:var(--surface2);}
 .subrubro-body .concepto-list{padding:0;}
 .subrubro-body .concepto-table thead th{background:var(--surface3);}
 
+/* ── CALENDARIO ── */
+.cal-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;}
+.cal-nav{display:inline-flex;align-items:center;background:var(--surface3);border:1px solid var(--border2);border-radius:8px;overflow:hidden;}
+.cal-nav button{background:none;border:none;color:var(--text2);font-size:18px;font-weight:600;padding:5px 14px;cursor:pointer;transition:all .12s;}
+.cal-nav button:hover{background:var(--surface);color:var(--text);}
+.cal-cur{padding:6px 16px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;color:var(--text);text-transform:capitalize;min-width:130px;text-align:center;border-left:1px solid var(--border2);border-right:1px solid var(--border2);}
+.cal-filters{display:flex;gap:8px;flex-wrap:wrap;}
+.cal-filters select{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:12.5px;padding:7px 10px;cursor:pointer;}
+.cal-legend{display:flex;gap:14px;flex-wrap:wrap;margin-left:auto;font-size:11.5px;color:var(--text2);align-items:center;}
+.cal-legend span{display:inline-flex;align-items:center;gap:5px;}
+.cal-dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+.cal-dot.ov{background:var(--red);}
+.cal-dot.soon{background:var(--yellow);}
+.cal-dot.fut{background:var(--accent2);}
+.cal-dot.paid{background:var(--green);}
+
+.cal-grid-head{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px;}
+.cal-grid-head div{text-align:center;font-size:10.5px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;padding:4px 0;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+.cal-cell{background:var(--surface);border:1px solid var(--border);border-radius:9px;min-height:96px;padding:6px 7px;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:border-color .12s,background .12s;overflow:hidden;}
+.cal-cell:hover{border-color:var(--border2);background:var(--surface2);}
+.cal-cell.empty{background:transparent;border-color:transparent;cursor:default;}
+.cal-cell.empty:hover{background:transparent;}
+.cal-cell.today{border-color:var(--accent2);box-shadow:0 0 0 1px var(--accent2) inset;}
+.cal-cell.other-month{opacity:.4;}
+.cal-daynum{font-size:12px;font-weight:700;color:var(--text2);font-family:'DM Mono',monospace;display:flex;justify-content:space-between;align-items:center;}
+.cal-cell.today .cal-daynum{color:var(--accent2);}
+.cal-day-count{font-size:9px;color:var(--text3);font-weight:600;background:var(--surface3);border-radius:20px;padding:1px 6px;}
+.cal-events{display:flex;flex-direction:column;gap:2px;overflow:hidden;}
+.cal-ev{font-size:9.5px;line-height:1.25;padding:2px 5px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;border-left:3px solid transparent;}
+.cal-ev.ov{background:var(--red-bg);color:var(--red);border-left-color:var(--red);}
+.cal-ev.soon{background:var(--yellow-bg);color:var(--yellow);border-left-color:var(--yellow);}
+.cal-ev.fut{background:var(--accent-glow);color:var(--accent2);border-left-color:var(--accent2);}
+.cal-ev.paid{background:var(--green-bg);color:var(--green);border-left-color:var(--green);text-decoration:line-through;opacity:.75;}
+.cal-more{font-size:9px;color:var(--text3);font-weight:600;padding:1px 5px;}
+.cal-month-total{margin-top:14px;padding:13px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);display:flex;gap:22px;flex-wrap:wrap;align-items:center;}
+.cal-month-total .cmt-item{display:flex;flex-direction:column;gap:2px;}
+.cal-month-total .cmt-lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-weight:600;}
+.cal-month-total .cmt-val{font-family:'DM Mono',monospace;font-size:16px;font-weight:600;}
+.cal-day-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--border);cursor:pointer;}
+.cal-day-item:last-child{border-bottom:none;}
+.cal-day-item:hover{background:var(--surface2);}
+.cal-day-item .cdi-info{flex:1;min-width:0;}
+.cal-day-item .cdi-concepto{font-size:13px;font-weight:600;color:var(--text);}
+.cal-day-item .cdi-meta{font-size:11px;color:var(--text2);margin-top:2px;display:flex;gap:8px;flex-wrap:wrap;}
+.cal-day-item .cdi-imp{font-family:'DM Mono',monospace;font-size:13px;font-weight:600;white-space:nowrap;}
+
 ::-webkit-scrollbar{width:6px;height:6px;}
 ::-webkit-scrollbar-track{background:transparent;}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
@@ -435,6 +482,14 @@ select option{background:var(--surface2);}
   .nav-tabs{display:none;}
   .bottom-nav{display:flex;flex-direction:row;align-items:stretch;}
   .fab{display:flex;}
+  .cal-legend{width:100%;margin-left:0;}
+  .cal-cell{min-height:64px;padding:4px 4px;border-radius:6px;}
+  .cal-grid,.cal-grid-head{gap:3px;}
+  .cal-daynum{font-size:10.5px;}
+  .cal-ev{font-size:0;padding:3px;border-radius:4px;border-left-width:0;height:6px;}
+  .cal-day-count{font-size:8px;padding:1px 4px;}
+  .cal-more{display:none;}
+  .cal-grid-head div{font-size:9px;}
   .page{padding:12px 12px;padding-bottom:calc(var(--bottom-nav-h) + 76px);}
   .summary-row{grid-template-columns:1fr 1fr;gap:8px;}
   .stat-card{padding:10px 12px;}
@@ -517,6 +572,7 @@ select option{background:var(--surface2);}
   <nav class="nav-tabs">
     <div class="nav-tab active" data-page="page-venc" onclick="switchTab(this)">📋 Vencimientos <span class="badge" id="bdg-venc">0</span></div>
     <div class="nav-tab" data-page="page-masiva" onclick="switchTab(this)">🗂️ Carga Masiva</div>
+    <div class="nav-tab" data-page="page-cal" onclick="switchTab(this)">🗓️ Calendario</div>
     <div class="nav-tab" data-page="page-proy" onclick="switchTab(this)">📅 Proyección <span class="badge" id="bdg-proy">0</span></div>
     <div class="nav-tab" data-page="page-hist" onclick="switchTab(this)">✅ Histórico <span class="badge" id="bdg-hist">0</span></div>
     <div class="nav-tab" data-page="page-config" onclick="switchTab(this)">⚙️ Config</div>
@@ -537,6 +593,9 @@ select option{background:var(--surface2);}
   </button>
   <button class="bottom-nav-item" data-page="page-masiva" onclick="switchTabMobile(this)">
     <span class="bn-icon">🗂️</span><span class="bn-label">C. Masiva</span>
+  </button>
+  <button class="bottom-nav-item" data-page="page-cal" onclick="switchTabMobile(this)">
+    <span class="bn-icon">🗓️</span><span class="bn-label">Calend.</span>
   </button>
   <button class="bottom-nav-item" data-page="page-proy" onclick="switchTabMobile(this)">
     <span class="bn-icon">📅</span><span class="bn-label">Proyec.</span>
@@ -636,6 +695,54 @@ select option{background:var(--surface2);}
     <span>Click en una celda mensual para cargar/editar el importe y vencimiento de ese concepto. Lo que cargues acá aparece también en Vencimientos, Proyección e Histórico.</span>
   </div>
   <div class="rubros-wrap" id="masiva-wrap"></div>
+</div>
+
+<!-- ═══ PAGE: CALENDARIO ═══ -->
+<div id="page-cal" class="page">
+  <div class="page-title">Calendario de Vencimientos</div>
+  <div class="cal-toolbar">
+    <div class="cal-nav">
+      <button onclick="calMove(-1)" title="Mes anterior">‹</button>
+      <span class="cal-cur" id="cal-cur">—</span>
+      <button onclick="calMove(1)" title="Mes siguiente">›</button>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="calToday()">Hoy</button>
+    <div class="cal-filters">
+      <select id="cal-flt-estado" onchange="renderCalendar()">
+        <option value="">Todos los estados</option>
+        <option value="impago">Solo impagos</option>
+        <option value="pagado">Solo pagados</option>
+      </select>
+      <select id="cal-flt-rubro" onchange="renderCalendar()">
+        <option value="">Todos los rubros</option>
+      </select>
+    </div>
+    <div class="cal-legend">
+      <span><i class="cal-dot ov"></i>Vencido</span>
+      <span><i class="cal-dot soon"></i>Próximo</span>
+      <span><i class="cal-dot fut"></i>A futuro</span>
+      <span><i class="cal-dot paid"></i>Pagado</span>
+    </div>
+  </div>
+  <div class="cal-grid-head">
+    <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
+  </div>
+  <div class="cal-grid" id="cal-grid"></div>
+  <div class="cal-month-total" id="cal-month-total"></div>
+</div>
+
+<!-- ═══ POPUP: DÍA DEL CALENDARIO ═══ -->
+<div class="popup-overlay" id="popup-calday">
+  <div class="popup">
+    <div class="popup-header">
+      <div>
+        <div class="popup-title" id="calday-title">Vencimientos</div>
+        <div class="popup-sub" id="calday-sub"></div>
+      </div>
+      <button class="popup-close" onclick="closeCalDay()">✕</button>
+    </div>
+    <div id="calday-body"></div>
+  </div>
 </div>
 
 <!-- ═══ PAGE: PROYECCIÓN ═══ -->
@@ -1317,10 +1424,141 @@ function switchTabMobile(el){
 function refreshPage(p){
   if(p==='page-venc')renderVenc();
   if(p==='page-masiva')renderMasiva();
+  if(p==='page-cal')renderCalendar();
   if(p==='page-proy'){buildPivotToolbar('proy');renderPivot('proy');}
   if(p==='page-hist'){buildPivotToolbar('hist');renderPivot('hist');}
   if(p==='page-config')renderConfig();
 }
+
+// ══════════════════════════════════════════════
+//  PAGE: CALENDARIO
+// ══════════════════════════════════════════════
+let calYear=new Date().getFullYear();
+let calMonth=new Date().getMonth(); // 0-11
+
+function calMove(delta){
+  calMonth+=delta;
+  if(calMonth<0){calMonth=11;calYear--;}
+  if(calMonth>11){calMonth=0;calYear++;}
+  renderCalendar();
+}
+function calToday(){
+  const n=new Date();
+  calYear=n.getFullYear();calMonth=n.getMonth();
+  renderCalendar();
+}
+
+function calEventClass(r){
+  if(r.estado==='pagado')return 'paid';
+  if(isOv(r.fecha,r.estado))return 'ov';
+  if(isSoon(r.fecha,r.estado))return 'soon';
+  return 'fut';
+}
+
+function renderCalendar(){
+  // poblar filtro de rubros la primera vez
+  const fltR=document.getElementById('cal-flt-rubro');
+  if(fltR){
+    const cur=fltR.value;
+    fltR.innerHTML='<option value="">Todos los rubros</option>'+ST.rubros.map(r=>`<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+    fltR.value=cur;
+  }
+  const fEstado=(document.getElementById('cal-flt-estado')||{}).value||'';
+  const fRubro=(document.getElementById('cal-flt-rubro')||{}).value||'';
+
+  document.getElementById('cal-cur').textContent=`${MESES_LARGO[calMonth]} ${calYear}`;
+
+  // agrupar vencimientos del mes por día (YYYY-MM-DD)
+  const monthStr=`${calYear}-${String(calMonth+1).padStart(2,'0')}`;
+  const byDay={};
+  let totMes=0, totImpago=0, totPagado=0, countMes=0;
+  ST.records.forEach(r=>{
+    if(!r.fecha||!r.fecha.startsWith(monthStr))return;
+    if(fEstado && r.estado!==fEstado)return;
+    if(fRubro && (r.rubro||'')!==fRubro)return;
+    (byDay[r.fecha]=byDay[r.fecha]||[]).push(r);
+    const imp=Number(r.importe)||0;
+    totMes+=imp; countMes++;
+    if(r.estado==='pagado')totPagado+=imp; else totImpago+=imp;
+  });
+
+  // construir grilla: empezar el lunes de la semana del día 1
+  const first=new Date(calYear,calMonth,1);
+  let startDow=first.getDay(); // 0=domingo
+  startDow=(startDow===0)?6:startDow-1; // convertir a lunes=0
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+  const todayStr=today();
+
+  let cells='';
+  // celdas vacías antes del día 1
+  for(let i=0;i<startDow;i++){cells+=`<div class="cal-cell empty"></div>`;}
+
+  for(let d=1;d<=daysInMonth;d++){
+    const dateStr=`${monthStr}-${String(d).padStart(2,'0')}`;
+    const evs=(byDay[dateStr]||[]).sort((a,b)=>(Number(b.importe)||0)-(Number(a.importe)||0));
+    const isToday=dateStr===todayStr;
+    let evHtml='';
+    const maxShow=3;
+    evs.slice(0,maxShow).forEach(r=>{
+      const cls=calEventClass(r);
+      const imp=r.importe?fs(Number(r.importe)):'';
+      evHtml+=`<div class="cal-ev ${cls}" title="${escapeHtml(r.concepto)} · ${imp}">${escapeHtml(r.concepto)}</div>`;
+    });
+    if(evs.length>maxShow){evHtml+=`<div class="cal-more">+${evs.length-maxShow} más</div>`;}
+
+    const countBadge=evs.length?`<span class="cal-day-count">${evs.length}</span>`:'';
+    cells+=`<div class="cal-cell ${isToday?'today':''}" onclick="openCalDay('${dateStr}')">
+      <div class="cal-daynum"><span>${d}</span>${countBadge}</div>
+      <div class="cal-events">${evHtml}</div>
+    </div>`;
+  }
+  document.getElementById('cal-grid').innerHTML=cells;
+
+  // total del mes
+  document.getElementById('cal-month-total').innerHTML=`
+    <div class="cmt-item"><span class="cmt-lbl">Vencimientos del mes</span><span class="cmt-val" style="color:var(--text)">${countMes}</span></div>
+    <div class="cmt-item"><span class="cmt-lbl">Total</span><span class="cmt-val" style="color:var(--accent2)">${fa(totMes)}</span></div>
+    <div class="cmt-item"><span class="cmt-lbl">Impago</span><span class="cmt-val" style="color:var(--red)">${fa(totImpago)}</span></div>
+    <div class="cmt-item"><span class="cmt-lbl">Pagado</span><span class="cmt-val" style="color:var(--green)">${fa(totPagado)}</span></div>
+  `;
+}
+
+function openCalDay(dateStr){
+  const fEstado=(document.getElementById('cal-flt-estado')||{}).value||'';
+  const fRubro=(document.getElementById('cal-flt-rubro')||{}).value||'';
+  let evs=ST.records.filter(r=>r.fecha===dateStr);
+  if(fEstado)evs=evs.filter(r=>r.estado===fEstado);
+  if(fRubro)evs=evs.filter(r=>(r.rubro||'')===fRubro);
+  evs.sort((a,b)=>(Number(b.importe)||0)-(Number(a.importe)||0));
+
+  document.getElementById('calday-title').textContent=fd(dateStr);
+  const tot=evs.reduce((s,r)=>s+(Number(r.importe)||0),0);
+  document.getElementById('calday-sub').textContent=`${evs.length} vencimiento${evs.length!==1?'s':''} · ${fa(tot)}`;
+
+  if(evs.length===0){
+    document.getElementById('calday-body').innerHTML=`<div class="empty-state"><div class="ico">🗓️</div>Sin vencimientos este día.</div>`;
+  }else{
+    document.getElementById('calday-body').innerHTML=evs.map(r=>{
+      const cls=calEventClass(r);
+      const colorMap={ov:'var(--red)',soon:'var(--yellow)',fut:'var(--accent2)',paid:'var(--green)'};
+      const estadoTxt=r.estado==='pagado'?'✓ Pagado':(isOv(r.fecha,r.estado)?'Vencido':(isSoon(r.fecha,r.estado)?'Próximo':'Pendiente'));
+      return `<div class="cal-day-item" onclick="closeCalDay();openModalEdit(${r.id});">
+        <div class="cdi-info">
+          <div class="cdi-concepto">${escapeHtml(r.concepto)}</div>
+          <div class="cdi-meta">
+            ${r.rubro?`<span>${escapeHtml(r.rubro)}</span>`:''}
+            ${r.origen?`<span>· ${escapeHtml(r.origen)}</span>`:''}
+            <span style="color:${colorMap[cls]};font-weight:600;">· ${estadoTxt}</span>
+          </div>
+        </div>
+        <div class="cdi-imp" style="color:${colorMap[cls]}">${r.importe?fa(Number(r.importe)):'—'}</div>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('popup-calday').classList.add('open');
+}
+function closeCalDay(){document.getElementById('popup-calday').classList.remove('open');}
+
 
 // ══════════════════════════════════════════════
 //  PAGE: VENCIMIENTOS
