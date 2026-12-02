@@ -1175,23 +1175,40 @@ async function doLogout(){
 }
 
 // ── CARGA INICIAL DESDE SUPABASE ──
+// Trae TODAS las filas de una tabla, superando el límite de 1000 de Supabase
+// pidiéndolas por tandas (paginado con .range()).
+async function fetchAll(tabla){
+  const TANDA=1000;
+  let desde=0, todo=[];
+  while(true){
+    const {data,error}=await sb.from(tabla).select('*').range(desde,desde+TANDA-1);
+    if(error){console.error('Error leyendo '+tabla+':',error);break;}
+    if(!data||data.length===0)break;
+    todo=todo.concat(data);
+    if(data.length<TANDA)break; // ya trajo la última tanda
+    desde+=TANDA;
+  }
+  return todo;
+}
+
 async function load(){
   try{
-    const [rec,con,sub,med,rub,ori,met]=await Promise.all([
-      sb.from('records').select('*'),
-      sb.from('conceptos').select('*'),
-      sb.from('subrubros').select('*'),
-      sb.from('medios').select('*'),
-      sb.from('rubros').select('*'),
-      sb.from('origenes').select('*'),
-      sb.from('meta').select('*')
+    const [recData,conData,subData,medData,rubData,oriData,metData]=await Promise.all([
+      fetchAll('records'),
+      fetchAll('conceptos'),
+      fetchAll('subrubros'),
+      fetchAll('medios'),
+      fetchAll('rubros'),
+      fetchAll('origenes'),
+      fetchAll('meta')
     ]);
-    if(rec.data) ST.records=rec.data.map(mapRecordIn);
-    if(con.data) ST.conceptos=con.data.map(mapConceptoIn);
-    if(sub.data) ST.subrubros=sub.data.map(s=>({rubro:s.rubro,nombre:s.nombre}));
-    if(med.data) ST.medios=med.data.map(m=>m.nombre);
-    if(rub.data) ST.rubros=rub.data.map(r=>r.nombre);
-    if(ori.data) ST.origenes=ori.data.map(o=>o.nombre);
+    if(recData) ST.records=recData.map(mapRecordIn);
+    if(conData) ST.conceptos=conData.map(mapConceptoIn);
+    if(subData) ST.subrubros=subData.map(s=>({rubro:s.rubro,nombre:s.nombre}));
+    if(medData) ST.medios=medData.map(m=>m.nombre);
+    if(rubData) ST.rubros=rubData.map(r=>r.nombre);
+    if(oriData) ST.origenes=oriData.map(o=>o.nombre);
+    const met={data:metData};
     // meta (year, sortBy, openRubros, etc.)
     if(met.data){
       met.data.forEach(row=>{
